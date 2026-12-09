@@ -1,0 +1,228 @@
+<style>
+.ammerlander-event {
+    width: 1000px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.ammerlander-event img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+
+/* =========================
+   ② 롤링 영역
+   ========================= */
+
+.ammerlander-rolling {
+    position: relative;
+    width: 1000px;
+    overflow: hidden;
+}
+
+.ammerlander-slider {
+    display: flex;
+    width: 300%;
+    transform: translateX(0);
+    transition: transform 0.6s ease;
+}
+
+.ammerlander-slider img {
+    flex: 0 0 33.333333%;
+    width: 33.333333%;
+    height: auto;
+}
+
+
+/* =========================
+   좌우 원형 화살표
+   ========================= */
+
+.ammerlander-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    z-index: 10;
+
+    width: 46px;
+    height: 46px;
+
+    border: none;
+    border-radius: 50%;
+
+    padding: 0;
+    margin: 0;
+
+    background: rgba(0, 0, 0, 0.35);
+    color: #fff;
+
+    font-size: 27px;
+    font-weight: normal;
+    line-height: 46px;
+    text-align: center;
+
+    cursor: pointer;
+
+    opacity: 0.9;
+
+    transition:
+        background 0.2s ease,
+        opacity 0.2s ease,
+        transform 0.2s ease;
+}
+
+.ammerlander-arrow:hover {
+    background: rgba(0, 0, 0, 0.55);
+    opacity: 1;
+}
+
+
+/* 왼쪽 */
+.ammerlander-prev {
+    left: 20px;
+}
+
+
+/* 오른쪽 */
+.ammerlander-next {
+    right: 20px;
+}
+</style>
+
+
+<div class="ammerlander-event">
+
+    <!-- ① 고정 이미지 -->
+    <img
+        src="http://www.breadgarden.co.kr/ez/banner/[261008]ammerlandercreamcheese_new_PC_1000xfree(1).png"
+        alt="아머랜드 크림치즈"
+    >
+
+
+    <!-- ②-1 ~ ②-3 자동 슬라이드 -->
+    <div class="ammerlander-rolling">
+
+        <div class="ammerlander-slider" id="ammerlanderSlider">
+
+            <!-- ②-1 -->
+            <img
+                src="http://www.breadgarden.co.kr/ez/banner/[261008]ammerlandercreamcheese_new_PC_1000xfree(2)-1.png"
+                alt="아머랜드 크림치즈"
+            >
+
+            <!-- ②-2 -->
+            <img
+                src="http://www.breadgarden.co.kr/ez/banner/[261008]ammerlandercreamcheese_new_PC_1000xfree(2)-2.png"
+                alt="아머랜드 크림치즈"
+            >
+
+            <!-- ②-3 -->
+            <img
+                src="http://www.breadgarden.co.kr/ez/banner/[261008]ammerlandercreamcheese_new_PC_1000xfree(2)-3.png"
+                alt="아머랜드 크림치즈"
+            >
+
+        </div>
+
+
+        <!-- 왼쪽 화살표 -->
+        <button
+            type="button"
+            class="ammerlander-arrow ammerlander-prev"
+            onclick="ammerlanderPrev();"
+            aria-label="이전 이미지"
+        >
+            &#10094;
+        </button>
+
+
+        <!-- 오른쪽 화살표 -->
+        <button
+            type="button"
+            class="ammerlander-arrow ammerlander-next"
+            onclick="ammerlanderNext();"
+            aria-label="다음 이미지"
+        >
+            &#10095;
+        </button>
+
+    </div>
+
+
+    <!-- ③ 고정 이미지 -->
+    <img
+        src="http://www.breadgarden.co.kr/ez/banner/[261008]ammerlandercreamcheese_new_PC_1000xfree(3).png"
+        alt="아머랜드 크림치즈"
+    >
+
+
+</div>
+
+
+<script>
+(function() {
+
+    var currentIndex = 0;
+    var totalSlides = 3;
+    var slider = document.getElementById('ammerlanderSlider');
+
+    /* 자동 롤링 : 3초 */
+    var autoSlide = setInterval(function() {
+        ammerlanderNext();
+    }, 3000);
+
+
+    /* 슬라이드 이동 */
+    function moveSlide() {
+        slider.style.transform =
+            'translateX(-' + (currentIndex * 33.333333) + '%)';
+    }
+
+
+    /* 다음 */
+    window.ammerlanderNext = function() {
+
+        currentIndex++;
+
+        if (currentIndex >= totalSlides) {
+            currentIndex = 0;
+        }
+
+        moveSlide();
+        resetTimer();
+    };
+
+
+    /* 이전 */
+    window.ammerlanderPrev = function() {
+
+        currentIndex--;
+
+        if (currentIndex < 0) {
+            currentIndex = totalSlides - 1;
+        }
+
+        moveSlide();
+        resetTimer();
+    };
+
+
+    /* 수동 클릭 후 자동 롤링 다시 시작 */
+    function resetTimer() {
+
+        clearInterval(autoSlide);
+
+        autoSlide = setInterval(function() {
+            ammerlanderNext();
+        }, 1500);
+
+    }
+
+})();
+</script>
